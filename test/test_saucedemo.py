@@ -7,14 +7,17 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__),'..'))
 from utils.helpers import login_saucedemo, get_driver
 
 @pytest.fixture     # Indica que es una configuracion previa al test y se ejecuta antes del test.
-def drivers():
+def driver():
     # configuracion para consultar a selenium web driver
     driver = get_driver()
     yield driver
     driver.quit()
 
-def test_loging( drivers ):
-    login_saucedemo( drivers )
+def test_loging( driver ):
+    login_saucedemo( driver )
+
+    products = driver.find_element(By.CLASS_NAME, "inventory_item")
+    assert len(products) > 0 
     # Logeo del usuario con Username y Password validos
 
     # 1. Click al boton de login
